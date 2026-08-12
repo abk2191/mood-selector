@@ -1,10 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function App() {
   const [currentMood, setCurrentMood] = useState("");
 
+  // Load mood from localStorage when component mounts
+  useEffect(() => {
+    const savedMood = localStorage.getItem("selectedMood");
+    if (savedMood) {
+      setCurrentMood(savedMood);
+    }
+  }, []);
+
   const handleEmojiClick = (mood) => {
     setCurrentMood(mood);
+    // Save mood to localStorage
+    localStorage.setItem("selectedMood", mood);
   };
 
   return (
